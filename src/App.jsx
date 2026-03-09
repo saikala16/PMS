@@ -11,7 +11,9 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Students from "./pages/Students";
-
+import StudentSignup from "./pages/StudentSignup";
+import StudentLogin from "./pages/StudentLogin";
+import Sidebar from "./Components/Sidebar";
 
 
 
@@ -30,9 +32,12 @@ function App() {
       <Route path="/Dashboard" element={<Dashboard/>}/>
       <Route path="/Profile" element={<Profile/>}/>
       <Route path="/Students" element={<Students/>}/>
+      <Route path="/StudentSignup" element={<StudentSignup/>}/>
+      <Route path="/student-login" element={<StudentLogin/>}/>
+      <Route path="/students" element={<Sidebar/>}/>
+      
     </Routes>
     </BrowserRouter>
-    
   )
 }
 

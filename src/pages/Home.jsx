@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import bgImage from "../assets/home-bg.jpg"; // mee background image
+import Header from "../Components/Header";
 
 const Home = () => {
   return (
@@ -8,43 +9,7 @@ const Home = () => {
       className="min-h-screen bg-cover bg-center"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
-      
-      {/* ================= NAVBAR ================= */}
-      <header className="backdrop-blur-lg bg-white/20 border-b border-white/30 text-white">
-        <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
-          
-          {/* Logo */}
-          <h1 className="text-xl font-semibold">
-            Placement Management System Portal
-          </h1>
-
-          {/* Menu */}
-          <nav className="space-x-8 hidden md:flex">
-            <Link to="/" className="hover:text-purple-300">Home</Link>
-            <Link to="/About" className="hover:text-purple-300">About</Link>
-            <Link to="/Features" className="hover:text-purple-300">Features</Link>
-            <Link to="/Pricing" className="hover:text-purple-300">Pricing</Link>
-            <Link to="/Contact" className="hover:text-purple-300">Contact</Link>
-            <Link to="/Dashboard" className="hover:text-purple-300">Dashboard</Link>
-            <Link to="/students" className="hover:text-purple-300">Students</Link> {/* ✅ New */}
-          </nav>
-
-            {/* Login Button */}
-            <Link
-              to="/Login"
-              className="bg-indigo-600 px-5 py-2 rounded-full hover:bg-orange-700 transition"
-            >
-              Login
-            </Link>
-             {/* Signup Button */}
-            <Link
-              to="/Signup"
-              className="bg-orange-600 px-5 py-2 rounded-full hover:bg-indigo-700 transition"
-            >
-              Signup
-            </Link>
-        </div>
-      </header>
+      <Header/>
 
       {/* ================= HERO SECTION ================= */}
       <section className="max-w-7xl mx-auto px-8 py-20 grid md:grid-cols-2 gap-10 items-center">

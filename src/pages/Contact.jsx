@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import bgImage from "../assets/contact-bg.jpg"; // mee image path
+import bgImage from "../assets/Contact-bg.jpg"; // mee image path
 
 const Contact = () => {
   const [formData, setFormData] = useState({

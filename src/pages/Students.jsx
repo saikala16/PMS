@@ -2,180 +2,225 @@ import React, { useState } from "react";
 
 const Students = () => {
 
+  const [students, setStudents] = useState([
+    { id: 1, name: "Sai", email: "sai@gmail.com", branch: "MCA", cgpa: 8.2, status: "Placed" }
+  ]);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    branch: "",
+    cgpa: "",
+    status: "Not Placed"
+  });
+
+  const [editId, setEditId] = useState(null);
   const [search, setSearch] = useState("");
-  const [selectedStudent, setSelectedStudent] = useState(null);
+  const [filterBranch, setFilterBranch] = useState("");
 
-  // Dummy Students Data
-  const studentsData = [
-    {
-      id: 1,
-      name: "Rahul Sharma",
-      dept: "CSE",
-      email: "rahul@gmail.com",
-      phone: "9876543210",
-      cgpa: "8.9",
-      skills: "React, Node",
-      status: "Placed",
-    },
-    {
-      id: 2,
-      name: "Priya Reddy",
-      dept: "ECE",
-      email: "priya@gmail.com",
-      phone: "9123456780",
-      cgpa: "9.1",
-      skills: "Java, Spring",
-      status: "Eligible",
-    },
-    {
-      id: 3,
-      name: "Arjun Kumar",
-      dept: "IT",
-      email: "arjun@gmail.com",
-      phone: "9000000000",
-      cgpa: "7.5",
-      skills: "Python",
-      status: "Not Placed",
-    },
-  ];
-
-  const filteredStudents = studentsData.filter((student) =>
-    student.name.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const stats = {
-    total: studentsData.length,
-    placed: studentsData.filter((s) => s.status === "Placed").length,
-    eligible: studentsData.filter((s) => s.status === "Eligible").length,
-    notPlaced: studentsData.filter((s) => s.status === "Not Placed").length,
+  // Handle Input
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f172a] to-[#020617] text-white p-6">
+  // Add or Update Student
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-      {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Students Management</h1>
+    if (editId) {
+      setStudents(
+        students.map((stu) =>
+          stu.id === editId ? { ...stu, ...formData } : stu
+        )
+      );
+      setEditId(null);
+    } else {
+      const newStudent = {
+        id: Date.now(),
+        ...formData,
+      };
+      setStudents([...students, newStudent]);
+    }
+
+    setFormData({
+      name: "",
+      email: "",
+      branch: "",
+      cgpa: "",
+      status: "Not Placed"
+    });
+  };
+
+  // Delete
+  const handleDelete = (id) => {
+    setStudents(students.filter((stu) => stu.id !== id));
+  };
+
+  // Edit
+  const handleEdit = (student) => {
+    setFormData(student);
+    setEditId(student.id);
+  };
+
+  // Filtered Data
+  const filteredStudents = students.filter((stu) =>
+    stu.name.toLowerCase().includes(search.toLowerCase()) &&
+    (filterBranch ? stu.branch === filterBranch : true)
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-8">
+
+      <h1 className="text-3xl font-bold mb-6">🎓 Students Management</h1>
+
+      {/* Add Student Form */}
+      <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow mb-6 grid grid-cols-2 gap-4">
 
         <input
           type="text"
-          placeholder="Search student..."
-          className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 focus:outline-none"
+          name="name"
+          placeholder="Name"
+          value={formData.name}
+          onChange={handleChange}
+          className="border p-2 rounded"
+          required
+        />
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={formData.email}
+          onChange={handleChange}
+          className="border p-2 rounded"
+          required
+        />
+
+        <select
+          name="branch"
+          value={formData.branch}
+          onChange={handleChange}
+          className="border p-2 rounded"
+          required
+        >
+          <option value="">Select Branch</option>
+          <option>MCA</option>
+          <option>CSE</option>
+          <option>ECE</option>
+          <option>MBA</option>
+        </select>
+
+        <input
+          type="number"
+          name="cgpa"
+          placeholder="CGPA"
+          value={formData.cgpa}
+          onChange={handleChange}
+          className="border p-2 rounded"
+          required
+        />
+
+        <select
+          name="status"
+          value={formData.status}
+          onChange={handleChange}
+          className="border p-2 rounded"
+        >
+          <option>Placed</option>
+          <option>Not Placed</option>
+        </select>
+
+        <button
+          type="submit"
+          className="col-span-2 bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+        >
+          {editId ? "Update Student" : "Add Student"}
+        </button>
+
+      </form>
+
+      {/* Search + Filter */}
+      <div className="flex gap-4 mb-4">
+
+        <input
+          type="text"
+          placeholder="Search by name"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          className="border p-2 rounded w-1/2"
         />
-      </div>
 
-      {/* Stats Cards */}
-      <div className="grid md:grid-cols-4 gap-4 mb-8">
-
-        <div className="bg-white/10 backdrop-blur-lg p-5 rounded-xl border border-white/20">
-          <p>Total Students</p>
-          <h2 className="text-2xl font-bold">{stats.total}</h2>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-lg p-5 rounded-xl border border-white/20">
-          <p>Placed</p>
-          <h2 className="text-2xl font-bold text-green-400">{stats.placed}</h2>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-lg p-5 rounded-xl border border-white/20">
-          <p>Eligible</p>
-          <h2 className="text-2xl font-bold text-yellow-400">{stats.eligible}</h2>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-lg p-5 rounded-xl border border-white/20">
-          <p>Not Placed</p>
-          <h2 className="text-2xl font-bold text-red-400">{stats.notPlaced}</h2>
-        </div>
+        <select
+          value={filterBranch}
+          onChange={(e) => setFilterBranch(e.target.value)}
+          className="border p-2 rounded"
+        >
+          <option value="">All Branches</option>
+          <option>MCA</option>
+          <option>CSE</option>
+          <option>ECE</option>
+          <option>MBA</option>
+        </select>
 
       </div>
 
       {/* Table */}
-      <div className="bg-white/10 backdrop-blur-lg rounded-xl border border-white/20 overflow-hidden">
+      <div className="bg-white rounded-lg shadow overflow-x-auto">
 
         <table className="w-full text-left">
-          <thead className="bg-white/10">
+
+          <thead className="bg-gray-200">
             <tr>
-              <th className="p-4">Name</th>
-              <th>Dept</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>CGPA</th>
-              <th>Skills</th>
-              <th>Status</th>
-              <th>Action</th>
+              <th className="p-3">Name</th>
+              <th className="p-3">Email</th>
+              <th className="p-3">Branch</th>
+              <th className="p-3">CGPA</th>
+              <th className="p-3">Status</th>
+              <th className="p-3">Actions</th>
             </tr>
           </thead>
 
           <tbody>
-            {filteredStudents.map((student) => (
-              <tr key={student.id} className="border-t border-white/10">
+            {filteredStudents.map((stu) => (
+              <tr key={stu.id} className="border-t">
 
-                <td className="p-4">{student.name}</td>
-                <td>{student.dept}</td>
-                <td>{student.email}</td>
-                <td>{student.phone}</td>
-                <td>{student.cgpa}</td>
-                <td>{student.skills}</td>
+                <td className="p-3">{stu.name}</td>
+                <td className="p-3">{stu.email}</td>
+                <td className="p-3">{stu.branch}</td>
+                <td className="p-3">{stu.cgpa}</td>
 
-                <td>
-                  <span
-                    className={`px-3 py-1 rounded-full text-sm ${
-                      student.status === "Placed"
-                        ? "bg-green-500/20 text-green-400"
-                        : student.status === "Eligible"
-                        ? "bg-yellow-500/20 text-yellow-400"
-                        : "bg-red-500/20 text-red-400"
-                    }`}
-                  >
-                    {student.status}
+                <td className="p-3">
+                  <span className={`px-2 py-1 rounded text-white text-sm ${
+                    stu.status === "Placed" ? "bg-green-500" : "bg-red-500"
+                  }`}>
+                    {stu.status}
                   </span>
                 </td>
 
-                <td>
+                <td className="p-3 space-x-2">
                   <button
-                    onClick={() => setSelectedStudent(student)}
-                    className="bg-purple-600 px-4 py-1 rounded-lg hover:bg-purple-700"
+                    onClick={() => handleEdit(stu)}
+                    className="bg-yellow-500 text-white px-3 py-1 rounded"
                   >
-                    View
+                    Edit
+                  </button>
+
+                  <button
+                    onClick={() => handleDelete(stu.id)}
+                    className="bg-red-600 text-white px-3 py-1 rounded"
+                  >
+                    Delete
                   </button>
                 </td>
 
               </tr>
             ))}
+
           </tbody>
+
         </table>
 
       </div>
-
-      {/* Modal */}
-      {selectedStudent && (
-        <div className="fixed inset-0 bg-black/60 flex justify-center items-center">
-
-          <div className="bg-[#020617] p-6 rounded-xl w-96 border border-white/20">
-
-            <h2 className="text-xl font-bold mb-4">Student Details</h2>
-
-            <p><b>Name:</b> {selectedStudent.name}</p>
-            <p><b>Department:</b> {selectedStudent.dept}</p>
-            <p><b>Email:</b> {selectedStudent.email}</p>
-            <p><b>Phone:</b> {selectedStudent.phone}</p>
-            <p><b>CGPA:</b> {selectedStudent.cgpa}</p>
-            <p><b>Skills:</b> {selectedStudent.skills}</p>
-            <p><b>Status:</b> {selectedStudent.status}</p>
-
-            <button
-              onClick={() => setSelectedStudent(null)}
-              className="mt-4 bg-purple-600 px-4 py-2 rounded-lg w-full"
-            >
-              Close
-            </button>
-
-          </div>
-
-        </div>
-      )}
 
     </div>
   );
